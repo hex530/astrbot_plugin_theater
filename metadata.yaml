@@ -1,0 +1,7 @@
+{
+  "name": "astrbot_plugin_theater",
+  "desc": "小剧场提示词注入插件 - 管理员专用，支持多模板、白名单、WUI管理面板",
+  "version": "1.0.0",
+  "author": "夕小柠",
+  "repo": "https://github.com/placeholder/astrbot_plugin_theater"
+}

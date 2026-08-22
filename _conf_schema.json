@@ -1,0 +1,5 @@
+{
+  "admins": {"type": "list", "description": "管理员QQ号列表", "default": []},
+  "cooldown_seconds": {"type": "int", "description": "触发冷却时间（秒）", "default": 60},
+  "default_rotate_mode": {"type": "string", "description": "默认轮换模式：manual/random/sequence", "default": "manual"}
+}
