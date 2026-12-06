@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎭 小剧场管理面板</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+  /* ───── CSS Variables / Themes ───── */
+  :root {
+    --font-main: 'Nunito', 'Noto Sans SC', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 32px rgba(0,0,0,0.14);
+    --transition: 0.22s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* 玉桂狗 🤎 */
+  [data-theme="cinnamoroll"] {
+    --bg: #fdf6ee;
+    --bg2: #fff9f3;
+    --surface: #ffffff;
+    --surface2: #fef3e2;
+    --border: #e8d5bc;
+    --accent: #c8845a;
+    --accent2: #e8a87c;
+    --accent-soft: #f5dfc8;
+    --text: #4a3728;
+    --text2: #8b6b56;
+    --text3: #b89880;
+    --badge: #c8845a;
+    --tag-bg: #fde8d5;
+    --success: #7faa6b;
+    --danger: #d4756b;
+    --warn: #d4a24a;
+    --logo-emoji: "🤎";
+  }
+
+  /* 粉樱 🌸 */
+  [data-theme="sakura"] {
+    --bg: #fff5f8;
+    --bg2: #fff9fb;
+    --surface: #ffffff;
+    --surface2: #ffe8f0;
+    --border: #f5c6d8;
+    --accent: #e8749a;
+    --accent2: #f4a0be;
+    --accent-soft: #fde0eb;
+    --text: #4a2535;
+    --text2: #8b4a68;
+    --text3: #c490a8;
+    --badge: #e8749a;
+    --tag-bg: #fde8f0;
+    --success: #7faa6b;
+    --danger: #d46b82;
+    --warn: #d4a24a;
+    --logo-emoji: "🌸";
+  }
+
+  /* INS白 🤍 */
+  [data-theme="ins-white"] {
+    --bg: #f7f7f7;
+    --bg2: #ffffff;
+    --surface: #ffffff;
+    --surface2: #f2f2f2;
+    --border: #e0e0e0;
+    --accent: #1a1a1a;
+    --accent2: #555555;
+    --accent-soft: #eeeeee;
+    --text: #1a1a1a;
+    --text2: #555555;
+    --text3: #999999;
+    --badge: #1a1a1a;
+    --tag-bg: #f0f0f0;
+    --success: #4caf7d;
+    --danger: #e05c5c;
+    --warn: #e09a30;
+    --logo-emoji: "🤍";
+  }
+
+  /* 纯黑 🖤 */
+  [data-theme="ins-black"] {
+    --bg: #0f0f0f;
+    --bg2: #1a1a1a;
+    --surface: #1e1e1e;
+    --surface2: #282828;
+    --border: #333333;
+    --accent: #e8e8e8;
+    --accent2: #aaaaaa;
+    --accent-soft: #2a2a2a;
+    --text: #f0f0f0;
+    --text2: #aaaaaa;
+    --text3: #666666;
+    --badge: #e8e8e8;
+    --tag-bg: #282828;
+    --success: #5dba7e;
+    --danger: #e06060;
+    --warn: #e0a030;
+    --logo-emoji: "🖤";
+  }
+
+  /* 星空紫 💜 */
+  [data-theme="galaxy"] {
+    --bg: #0e0b1a;
+    --bg2: #13102a;
+    --surface: #1a1630;
+    --surface2: #231e40;
+    --border: #3d3565;
+    --accent: #b08eff;
+    --accent2: #8560d8;
+    --accent-soft: #2a2250;
+    --text: #e8e0ff;
+    --text2: #a898cc;
+    --text3: #6a5e88;
+    --badge: #b08eff;
+    --tag-bg: #2a2050;
+    --success: #6be8a0;
+    --danger: #e87070;
+    --warn: #e8c060;
+    --logo-emoji: "💜";
+  }
+
+  /* 抹茶绿 🍵 */
+  [data-theme="matcha"] {
+    --bg: #f2f7f0;
+    --bg2: #f8fbf6;
+    --surface: #ffffff;
+    --surface2: #e8f2e4;
+    --border: #c4dab8;
+    --accent: #5a9a4a;
+    --accent2: #82b872;
+    --accent-soft: #daefd4;
+    --text: #2a4020;
+    --text2: #527040;
+    --text3: #8aac78;
+    --badge: #5a9a4a;
+    --tag-bg: #deefd8;
+    --success: #5a9a4a;
+    --danger: #c06060;
+    --warn: #c89a30;
+    --logo-emoji: "🍵";
+  }
+
+  /* 奶橙 🧡 */
+  [data-theme="orange"] {
+    --bg: #fff8f2;
+    --bg2: #fffbf7;
+    --surface: #ffffff;
+    --surface2: #feebd8;
+    --border: #f0ccaa;
+    --accent: #e8822a;
+    --accent2: #f0a862;
+    --accent-soft: #fde8cc;
+    --text: #4a2a10;
+    --text2: #8a5a2a;
+    --text3: #c09060;
+    --badge: #e8822a;
+    --tag-bg: #fde8cc;
+    --success: #6aaa58;
+    --danger: #d45858;
+    --warn: #e8a028;
+    --logo-emoji: "🧡";
+  }
+
+  /* 天空蓝 💙 */
+  [data-theme="sky"] {
+    --bg: #f0f7ff;
+    --bg2: #f7fbff;
+    --surface: #ffffff;
+    --surface2: #ddeeff;
+    --border: #b8d8f8;
+    --accent: #3a8fd8;
+    --accent2: #72b4e8;
+    --accent-soft: #d8eeff;
+    --text: #1a3050;
+    --text2: #3a6090;
+    --text3: #7aa8d0;
+    --badge: #3a8fd8;
+    --tag-bg: #d8eeff;
+    --success: #52aa72;
+    --danger: #d05858;
+    --warn: #d0922a;
+    --logo-emoji: "💙";
+  }
+
+  /* ───── Base ───── */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  /* ───── Layout ───── */
+  .app-wrapper {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: 220px;
+    background: var(--surface);
+    border-right: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0 16px;
+    position: fixed;
+    height: 100vh;
+    top: 0; left: 0;
+    z-index: 100;
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .logo {
+    padding: 0 20px 24px;
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .logo-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 0 24px 24px 0;
+    margin-right: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text2);
+    transition: all var(--transition);
+    user-select: none;
+  }
+  .nav-item:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+  .nav-icon { font-size: 16px; }
+
+  .main-content {
+    margin-left: 220px;
+    flex: 1;
+    padding: 32px;
+    max-width: calc(100vw - 220px);
+  }
+
+  /* ───── Page ───── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .page-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .page-title span { color: var(--accent); }
+
+  /* ───── Cards ───── */
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text2);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ───── Status Grid ───── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .stat-card {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    text-align: center;
+    transition: all var(--transition);
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 4px;
+  }
+
+  /* ───── Toggle ───── */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-label { font-size: 13.5px; font-weight: 600; }
+  .toggle-desc { font-size: 11.5px; color: var(--text3); margin-top: 2px; }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--border);
+    border-radius: 24px;
+    transition: var(--transition);
+  }
+  .slider::before {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    left: 3px; bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: var(--transition);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  input:checked + .slider { background: var(--accent); }
+  input:checked + .slider::before { transform: translateX(20px); }
+
+  /* ───── Buttons ───── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 24px;
+    border: none;
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-soft {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .btn-soft:hover { background: var(--accent); color: white; }
+  .btn-danger {
+    background: #fff0f0;
+    color: var(--danger);
+  }
+  .btn-danger:hover { background: var(--danger); color: white; }
+  .btn-sm { padding: 5px 12px; font-size: 12px; }
+
+  /* ───── Input ───── */
+  .input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color var(--transition);
+  }
+  .input:focus { border-color: var(--accent); }
+  textarea.input { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .input-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text2);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .input-group { margin-bottom: 14px; }
+
+  /* ───── Template List ───── */
+  .template-item {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: all var(--transition);
+    position: relative;
+  }
+  .template-item:hover { border-color: var(--accent2); box-shadow: var(--shadow); }
+  .template-item.active-tpl { border-color: var(--accent); background: var(--accent-soft); }
+  .tpl-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .tpl-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tpl-id {
+    font-size: 11px;
+    background: var(--tag-bg);
+    color: var(--badge);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+  .tpl-preview {
+    font-size: 12px;
+    color: var(--text3);
+    line-height: 1.5;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .tpl-actions { display: flex; gap: 6px; }
+  .active-badge {
+    font-size: 11px;
+    background: var(--accent);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  /* ───── Log ───── */
+  .log-item {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent);
+    background: var(--surface2);
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .log-time { color: var(--text3); font-size: 11px; }
+  .log-tpl { color: var(--accent); font-weight: 700; }
+  .log-session { color: var(--text2); }
+
+  /* ───── Rotate Mode ───── */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .mode-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    user-select: none;
+  }
+  .mode-card:hover { border-color: var(--accent2); background: var(--surface2); }
+  .mode-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .mode-emoji { font-size: 22px; margin-bottom: 6px; }
+  .mode-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .mode-desc { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+  /* ───── Theme Picker ───── */
+  .theme-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .theme-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all var(--transition);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .theme-dot:hover { transform: scale(1.15); }
+  .theme-dot.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+  /* ───── Admin List ───── */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--badge);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tag-del {
+    cursor: pointer;
+    opacity: 0.6;
+    font-size: 14px;
+    line-height: 1;
+    transition: opacity var(--transition);
+  }
+  .tag-del:hover { opacity: 1; }
+
+  /* ───── Toast ───── */
+  .toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toast {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-hover);
+    animation: slideIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .toast.success { border-color: var(--success); color: var(--success); }
+  .toast.error { border-color: var(--danger); color: var(--danger); }
+  .toast.info { border-color: var(--accent); color: var(--accent); }
+
+  /* ───── Modal ───── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: var(--shadow-hover);
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .modal-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+  /* ───── Scrollbar ───── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ───── Select ───── */
+  select.input { cursor: pointer; }
+
+  /* ───── Status dot ───── */
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .status-dot.on { background: var(--success); box-shadow: 0 0 6px var(--success); }
+  .status-dot.off { background: var(--danger); }
+
+  /* ───── Empty state ───── */
+  .empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text3);
+    font-size: 13px;
+  }
+  .empty-icon { font-size: 36px; margin-bottom: 10px; }
+
+  @media (max-width: 768px) {
+    /* 侧边栏隐藏，改为底部导航 */
+    .sidebar {
+      width: 100%;
+      height: auto;
+      position: fixed;
+      bottom: 0; left: 0; top: auto;
+      flex-direction: row;
+      padding: 0;
+      border-right: none;
+      border-top: 1.5px solid var(--border);
+      z-index: 200;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .sidebar .logo { display: none; }
+    .sidebar nav {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sidebar nav::-webkit-scrollbar { display: none; }
+    .nav-item {
+      flex: 1;
+      min-width: 52px;
+      flex-direction: column;
+      gap: 3px;
+      padding: 8px 4px 6px;
+      border-radius: 0;
+      margin-right: 0;
+      font-size: 10px;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .nav-item span { display: block !important; font-size: 10px; line-height: 1.2; }
+    .nav-icon { font-size: 18px; }
+    .main-content {
+      margin-left: 0;
+      padding: 16px 14px;
+      padding-bottom: 72px; /* 给底部导航留空间 */
+      max-width: 100vw;
+    }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-theme="cinnamoroll">
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Add Template Modal -->
+<div class="modal-overlay" id="addTplModal">
+  <div class="modal">
+    <div class="modal-title">✨ 添加模板</div>
+    <div class="input-group">
+      <label class="input-label">模板名称</label>
+      <input class="input" id="newTplName" placeholder="例如：沉浸长文模式">
+    </div>
+    <div class="input-group">
+      <label class="input-label">提示词内容（支持 {user} {group} {time}）</label>
+      <textarea class="input" id="newTplContent" placeholder="在这里输入你的提示词..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-soft" onclick="closeModal('addTplModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveNewTemplate()">✅ 保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Template Modal -->
+<div class="modal-overlay" id="editTplModal">
+  <div class="modal">
+    <div class="modal-title">✏️ 编辑模板</div>
+    <input type="hidden" id="editTplId">
+    <div class="input-group">
+      <label class="input-label">模板名称</label>
+      <input class="input" id="editTplName">
+    </div>
+    <div class="input-group">
+      <label class="input-label">提示词内容</label>
+      <textarea class="input" id="editTplContent" style="min-height:140px"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-soft" onclick="closeModal('editTplModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveEditTemplate()">✅ 保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-wrapper">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-title">🎭 小剧场</div>
+      <div class="logo-sub">Theater Plugin</div>
+    </div>
+    <nav>
+      <div class="nav-item active" onclick="switchPage('dashboard', this)">
+        <span class="nav-icon">📊</span><span>总览</span>
+      </div>
+      <div class="nav-item" onclick="switchPage('templates', this)">
+        <span class="nav-icon">📋</span><span>模板管理</span>
+      </div>
+      <div class="nav-item" onclick="switchPage('settings', this)">
+        <span class="nav-icon">⚙️</span><span>设置</span>
+      </div>
+      <div class="nav-item" onclick="switchPage('admins', this)">
+        <span class="nav-icon">👑</span><span>管理员</span>
+      </div>
+      <div class="nav-item" onclick="switchPage('whitelist', this)">
+        <span class="nav-icon">🛡️</span><span>白名单</span>
+      </div>
+      <div class="nav-item" onclick="switchPage('logs', this)">
+        <span class="nav-icon">📜</span><span>触发日志</span>
+      </div>
+      <div class="nav-item" onclick="switchPage('themes', this)">
+        <span class="nav-icon">🎨</span><span>主题</span>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- ── Dashboard ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-title">📊 <span>总览</span></div>
+        <button class="btn btn-primary" onclick="loadAll()">🔄 刷新</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔆 快捷状态</div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">小剧场总开关</div>
+            <div class="toggle-desc">开启后每条消息持续注入当前模板；关闭后停止注入</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="masterSwitch" onchange="setEnabled(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="statGrid">
+        <div class="stat-card">
+          <div class="stat-value" id="statTplCount">-</div>
+          <div class="stat-label">模板数量</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statCurrentTpl">-</div>
+          <div class="stat-label">当前模板</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statMode">-</div>
+          <div class="stat-label">轮换模式</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statLogCount">-</div>
+          <div class="stat-label">触发次数</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statAdminCount">-</div>
+          <div class="stat-label">管理员数</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statCooldown">-</div>
+          <div class="stat-label">冷却(秒)</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-title">📜 最近触发</div>
+        <div id="recentLogs"></div>
+      </div>
+    </div>
+
+    <!-- ── Templates ── -->
+    <div class="page" id="page-templates">
+      <div class="page-header">
+        <div class="page-title">📋 <span>模板管理</span></div>
+        <button class="btn btn-primary" onclick="openModal('addTplModal')">✨ 添加模板</button>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 轮换模式</div>
+        <div class="mode-grid" id="modeGrid">
+          <div class="mode-card" data-mode="manual" onclick="setRotateMode('manual')">
+            <div class="mode-emoji">🖐️</div>
+            <div class="mode-name">手动</div>
+            <div class="mode-desc">用指令切换模板</div>
+          </div>
+          <div class="mode-card" data-mode="random" onclick="setRotateMode('random')">
+            <div class="mode-emoji">🎲</div>
+            <div class="mode-name">随机</div>
+            <div class="mode-desc">每次随机选一个</div>
+          </div>
+          <div class="mode-card" data-mode="sequence" onclick="setRotateMode('sequence')">
+            <div class="mode-emoji">🔁</div>
+            <div class="mode-name">顺序</div>
+            <div class="mode-desc">依次循环轮换</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📄 模板列表</div>
+        <div id="templateList"></div>
+      </div>
+    </div>
+
+    <!-- ── Settings ── -->
+    <div class="page" id="page-settings">
+      <div class="page-header">
+        <div class="page-title">⚙️ <span>设置</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">⏱️ 冷却时间</div>
+        <div class="input-row">
+          <input class="input" id="cooldownInput" type="number" min="0" placeholder="秒数" style="max-width:120px">
+          <span style="color:var(--text2);font-size:13px">秒</span>
+          <button class="btn btn-primary btn-sm" onclick="saveCooldown()">保存</button>
+        </div>
+        <div style="font-size:12px;color:var(--text3)">仅控制「触发日志」的记录间隔，避免持续注入刷爆日志；不影响实际注入频率（开启后每条消息都会注入）</div>
+      </div>
+    </div>
+
+    <!-- ── Admins ── -->
+    <div class="page" id="page-admins">
+      <div class="page-header">
+        <div class="page-title">👑 <span>管理员</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">👤 管理员列表</div>
+        <div class="tag-list" id="adminList"></div>
+        <div class="input-row">
+          <input class="input" id="newAdminInput" placeholder="输入QQ号">
+          <button class="btn btn-primary btn-sm" onclick="addAdmin()">+ 添加</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Whitelist ── -->
+    <div class="page" id="page-whitelist">
+      <div class="page-header">
+        <div class="page-title">🛡️ <span>白名单群</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 说明</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7">
+          白名单为<b>空</b>时，所有群和私聊均可使用小剧场。<br>
+          添加群号后，只有白名单内的群才能触发注入。
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🏘️ 白名单群号</div>
+        <div class="tag-list" id="whitelistItems"></div>
+        <div class="input-row">
+          <input class="input" id="newGroupInput" placeholder="输入群号">
+          <button class="btn btn-primary btn-sm" onclick="addWhitelist()">+ 添加</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Logs ── -->
+    <div class="page" id="page-logs">
+      <div class="page-header">
+        <div class="page-title">📜 <span>触发日志</span></div>
+        <button class="btn btn-danger btn-sm" onclick="clearLogs()">🗑️ 清空日志</button>
+      </div>
+      <div class="card">
+        <div id="fullLogList"></div>
+      </div>
+    </div>
+
+    <!-- ── Themes ── -->
+    <div class="page" id="page-themes">
+      <div class="page-header">
+        <div class="page-title">🎨 <span>主题切换</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🌈 选择你喜欢的配色</div>
+        <div class="theme-grid">
+          <div class="theme-dot active" data-theme="cinnamoroll" style="background:linear-gradient(135deg,#c8845a,#fde8cc)" onclick="setTheme('cinnamoroll', this)" title="玉桂狗🤎">🤎</div>
+          <div class="theme-dot" data-theme="sakura" style="background:linear-gradient(135deg,#e8749a,#fde0eb)" onclick="setTheme('sakura', this)" title="粉樱🌸">🌸</div>
+          <div class="theme-dot" data-theme="ins-white" style="background:linear-gradient(135deg,#e0e0e0,#ffffff);border:2px solid #ccc" onclick="setTheme('ins-white', this)" title="INS白🤍">🤍</div>
+          <div class="theme-dot" data-theme="ins-black" style="background:linear-gradient(135deg,#1a1a1a,#444444)" onclick="setTheme('ins-black', this)" title="纯黑🖤">🖤</div>
+          <div class="theme-dot" data-theme="galaxy" style="background:linear-gradient(135deg,#b08eff,#0e0b1a)" onclick="setTheme('galaxy', this)" title="星空紫💜">💜</div>
+          <div class="theme-dot" data-theme="matcha" style="background:linear-gradient(135deg,#5a9a4a,#daefd4)" onclick="setTheme('matcha', this)" title="抹茶绿🍵">🍵</div>
+          <div class="theme-dot" data-theme="orange" style="background:linear-gradient(135deg,#e8822a,#fde8cc)" onclick="setTheme('orange', this)" title="奶橙🧡">🧡</div>
+          <div class="theme-dot" data-theme="sky" style="background:linear-gradient(135deg,#3a8fd8,#d8eeff)" onclick="setTheme('sky', this)" title="天空蓝💙">💙</div>
+        </div>
+        <div style="margin-top:18px;font-size:13px;color:var(--text3)">
+          当前主题：<b id="currentThemeName" style="color:var(--accent)">玉桂狗 🤎</b>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👁️ 主题预览</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary">主按钮</button>
+          <button class="btn btn-soft">次按钮</button>
+          <button class="btn btn-danger">危险</button>
+          <span class="tag">示例标签 ×</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── Bridge SDK（内联 mock，兼容直接访问和 AstrBot 内嵌两种模式）──
+if (!window.AstrBotPluginPage) {
+(function() {
+  const CHANNEL = "astrbot-plugin-page";
+  const SELF_ORIGIN = window.location.origin;
+  const pending = new Map();
+  let counter = 0, parentOrigin = null, resolveReady;
+  const readyPromise = new Promise(r => { resolveReady = r; });
+  const targetOrigin = () => (parentOrigin && parentOrigin !== "null") ? parentOrigin : (SELF_ORIGIN !== "null" ? SELF_ORIGIN : "*");
+  const send = (kind, payload) => window.parent.postMessage({ channel: CHANNEL, kind, ...(payload||{}) }, targetOrigin());
+  const makeReq = (action, payload) => new Promise((resolve, reject) => {
+    const requestId = "req_" + (++counter);
+    // 单次请求超时保护：8秒内没收到响应就拒绝，避免页面卡死在 await
+    const timer = setTimeout(() => {
+      if (pending.has(requestId)) {
+        pending.delete(requestId);
+        reject(new Error("请求超时（8s），请检查网络或重新打开此页面"));
+      }
+    }, 8000);
+    pending.set(requestId, {
+      resolve: (v) => { clearTimeout(timer); resolve(v); },
+      reject:  (e) => { clearTimeout(timer); reject(e); },
+    });
+    send("request", { requestId, action, ...(payload||{}) });
+  });
+  window.addEventListener("message", e => {
+    if (e.source !== window.parent) return;
+    if (parentOrigin && e.origin !== parentOrigin) return;
+    if (!parentOrigin) parentOrigin = e.origin;
+    const m = e.data;
+    if (!m || m.channel !== CHANNEL) return;
+    if (m.kind === "context") { if (resolveReady) { resolveReady(m.context); resolveReady = null; } return; }
+    if (m.kind === "response") {
+      const p = pending.get(m.requestId); if (!p) return;
+      pending.delete(m.requestId);
+      m.ok ? p.resolve(m.data) : p.reject(new Error(m.error || "bridge error"));
+    }
+  });
+  window.AstrBotPluginPage = {
+    ready: () => readyPromise,
+    apiGet: (endpoint, params) => makeReq("api:get", { endpoint, params }),
+    apiPost: (endpoint, body) => makeReq("api:post", { endpoint, body }),
+  };
+  send("ready");
+  setTimeout(() => { if (resolveReady) { resolveReady({}); resolveReady = null; } }, 5000);
+})();
+}
+// ──────────────────────────────────────────
+//  API helpers
+// ──────────────────────────────────────────
+const _bridge = window.AstrBotPluginPage;
+
+async function api(path, method='GET', body=null) {
+  const ep = path.replace(/^\//, '');
+  if (_bridge) {
+    const r = method === 'GET'
+      ? await _bridge.apiGet(ep)
+      : await _bridge.apiPost(ep, body || {});
+    return r && r.data ? r.data : r;
+  }
+  // fallback: 直接 fetch（路径必须与后端注册一致）
+  const opts = { method, headers: {'Content-Type': 'application/json'} };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch('/api/plugin/astrbot_plugin_theater/' + ep, opts);
+  return await res.json();
+}
+
+// ──────────────────────────────────────────
+//  Local State (fallback / cache)
+// ──────────────────────────────────────────
+let state = {
+  enabled: false,
+  templates: [],
+  current_template_id: 1,
+  rotate_mode: 'manual',
+  cooldown_seconds: 60,
+  admins: [],
+  whitelist_groups: [],
+  inject_log: []
+};
+
+// ──────────────────────────────────────────
+//  Load / Render
+// ──────────────────────────────────────────
+async function loadAll() {
+  try {
+    const data = await api('/state');
+    if (data) {
+      Object.assign(state, data);
+      renderAll();
+      toast('数据已刷新', 'info');
+    } else {
+      renderAll();
+      toast('⚠️ 未读取到数据，显示为默认值', 'error');
+    }
+  } catch(e) {
+    console.error('[Theater WUI] loadAll failed:', e);
+    renderAll();
+    toast('❌ 加载失败：' + e.message, 'error');
+  }
+}
+
+function renderAll() {
+  renderDashboard();
+  renderTemplates();
+  renderAdmins();
+  renderWhitelist();
+  renderLogs('recentLogs', 5);
+  renderLogs('fullLogList', 50);
+  renderModeGrid();
+}
+
+function renderDashboard() {
+  document.getElementById('masterSwitch').checked = state.enabled;
+  document.getElementById('statTplCount').textContent = state.templates.length;
+  const cur = state.templates.find(t => t.id === state.current_template_id);
+  document.getElementById('statCurrentTpl').textContent = cur ? cur.name.slice(0,6) : '-';
+  const modeMap = {manual:'手动', random:'随机', sequence:'顺序'};
+  document.getElementById('statMode').textContent = modeMap[state.rotate_mode] || '-';
+  document.getElementById('statLogCount').textContent = state.inject_log.length;
+  document.getElementById('statAdminCount').textContent = state.admins.length;
+  document.getElementById('statCooldown').textContent = state.cooldown_seconds;
+}
+
+function renderTemplates() {
+  const el = document.getElementById('templateList');
+  if (!state.templates.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📭</div>还没有模板，快去添加吧～</div>';
+    return;
+  }
+  el.innerHTML = state.templates.map(t => `
+    <div class="template-item ${t.id === state.current_template_id ? 'active-tpl' : ''}">
+      <div class="tpl-header">
+        <div class="tpl-name">
+          <span class="tpl-id">#${t.id}</span>
+          ${t.name}
+          ${t.id === state.current_template_id ? '<span class="active-badge">✓ 当前</span>' : ''}
+        </div>
+        <div class="tpl-actions">
+          <button class="btn btn-soft btn-sm" onclick="switchTemplate(${t.id})">切换</button>
+          <button class="btn btn-soft btn-sm" onclick="openEditModal(${t.id})">编辑</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteTemplate(${t.id})">删除</button>
+        </div>
+      </div>
+      <div class="tpl-preview">${escHtml(t.content)}</div>
+    </div>
+  `).join('');
+}
+
+function renderAdmins() {
+  const el = document.getElementById('adminList');
+  if (!state.admins.length) {
+    el.innerHTML = '<div style="color:var(--text3);font-size:13px">暂无管理员（请在配置文件中设置初始管理员）</div>';
+    return;
+  }
+  el.innerHTML = state.admins.map(a => `
+    <span class="tag">👤 ${a} <span class="tag-del" onclick="removeAdmin('${a}')">×</span></span>
+  `).join('');
+}
+
+function renderWhitelist() {
+  const el = document.getElementById('whitelistItems');
+  if (!state.whitelist_groups.length) {
+    el.innerHTML = '<div style="color:var(--text3);font-size:13px">📭 白名单为空（所有群均可使用）</div>';
+    return;
+  }
+  el.innerHTML = state.whitelist_groups.map(g => `
+    <span class="tag">🏘️ ${g} <span class="tag-del" onclick="removeWhitelist('${g}')">×</span></span>
+  `).join('');
+}
+
+function renderLogs(elId, limit) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const logs = state.inject_log.slice(0, limit);
+  if (!logs.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">📭</div>还没有触发记录</div>';
+    return;
+  }
+  el.innerHTML = logs.map(l => `
+    <div class="log-item">
+      <div><span class="log-tpl">【${escHtml(l.template)}】</span> <span class="log-session">${escHtml(l.session)}</span></div>
+      <div style="margin-top:3px">触发方式：${escHtml(l.trigger)} &nbsp;|&nbsp; <span class="log-time">${escHtml(l.time)}</span></div>
+    </div>
+  `).join('');
+}
+
+function renderModeGrid() {
+  document.querySelectorAll('.mode-card').forEach(el => {
+    el.classList.toggle('selected', el.dataset.mode === state.rotate_mode);
+  });
+  document.getElementById('cooldownInput').value = state.cooldown_seconds;
+}
+
+// ──────────────────────────────────────────
+//  Actions
+// ──────────────────────────────────────────
+async function setEnabled(val) {
+  const prev = state.enabled;
+  state.enabled = val;
+  try {
+    await api('/set', 'POST', {enabled: val});
+    toast(val ? '✅ 小剧场已开启' : '⛔ 小剧场已关闭', val ? 'success' : 'info');
+  } catch(e) {
+    state.enabled = prev; // 回滚
+    toast('❌ 保存失败，已还原：' + e.message, 'error');
+  }
+  renderDashboard();
+}
+
+async function setRotateMode(mode) {
+  const prev = state.rotate_mode;
+  state.rotate_mode = mode;
+  try {
+    await api('/set', 'POST', {rotate_mode: mode});
+    const map = {manual:'手动', random:'随机', sequence:'顺序'};
+    toast(`轮换模式：${map[mode]}`, 'success');
+  } catch(e) {
+    state.rotate_mode = prev;
+    toast('❌ 保存失败，已还原：' + e.message, 'error');
+  }
+  renderModeGrid();
+  renderDashboard();
+}
+
+async function switchTemplate(id) {
+  const prev = state.current_template_id;
+  state.current_template_id = id;
+  try {
+    await api('/set', 'POST', {current_template_id: id});
+    const tpl = state.templates.find(t => t.id === id);
+    toast(`✅ 切换到：${tpl?.name}`, 'success');
+  } catch(e) {
+    state.current_template_id = prev;
+    toast('❌ 保存失败，已还原：' + e.message, 'error');
+  }
+  renderTemplates();
+  renderDashboard();
+}
+
+async function saveNewTemplate() {
+  const name = document.getElementById('newTplName').value.trim();
+  const content = document.getElementById('newTplContent').value.trim();
+  if (!name || !content) { toast('名称和内容不能为空', 'error'); return; }
+  const newId = Math.max(0, ...state.templates.map(t => t.id)) + 1;
+  state.templates.push({id: newId, name, content});
+  try {
+    await api('/templates/add', 'POST', {name, content});
+    toast('✅ 模板已添加', 'success');
+  } catch(e) {
+    state.templates = state.templates.filter(t => t.id !== newId);
+    toast('❌ 添加失败：' + e.message, 'error');
+    return;
+  }
+  closeModal('addTplModal');
+  document.getElementById('newTplName').value = '';
+  document.getElementById('newTplContent').value = '';
+  renderTemplates();
+  renderDashboard();
+}
+
+function openEditModal(id) {
+  const tpl = state.templates.find(t => t.id === id);
+  if (!tpl) return;
+  document.getElementById('editTplId').value = id;
+  document.getElementById('editTplName').value = tpl.name;
+  document.getElementById('editTplContent').value = tpl.content;
+  openModal('editTplModal');
+}
+
+async function saveEditTemplate() {
+  const id = parseInt(document.getElementById('editTplId').value);
+  const name = document.getElementById('editTplName').value.trim();
+  const content = document.getElementById('editTplContent').value.trim();
+  if (!name || !content) { toast('名称和内容不能为空', 'error'); return; }
+  const tpl = state.templates.find(t => t.id === id);
+  const prevName = tpl?.name, prevContent = tpl?.content;
+  if (tpl) { tpl.name = name; tpl.content = content; }
+  try {
+    await api('/templates/edit', 'POST', {id, name, content});
+    toast('✅ 模板已更新', 'success');
+  } catch(e) {
+    if (tpl) { tpl.name = prevName; tpl.content = prevContent; }
+    toast('❌ 更新失败：' + e.message, 'error');
+    return;
+  }
+  closeModal('editTplModal');
+  renderTemplates();
+}
+
+async function deleteTemplate(id) {
+  if (!confirm('确定要删除这个模板吗？')) return;
+  const removed = state.templates.find(t => t.id === id);
+  state.templates = state.templates.filter(t => t.id !== id);
+  try {
+    await api('/templates/delete', 'POST', {id});
+    toast('🗑️ 模板已删除', 'info');
+  } catch(e) {
+    if (removed) state.templates.push(removed);
+    toast('❌ 删除失败：' + e.message, 'error');
+    return;
+  }
+  renderTemplates();
+  renderDashboard();
+}
+
+async function saveCooldown() {
+  const val = parseInt(document.getElementById('cooldownInput').value);
+  if (isNaN(val) || val < 0) { toast('请输入有效数字', 'error'); return; }
+  const prevCd = state.cooldown_seconds;
+  state.cooldown_seconds = val;
+  try {
+    await api('/set', 'POST', {cooldown_seconds: val});
+    toast(`✅ 冷却时间：${val}秒`, 'success');
+  } catch(e) {
+    state.cooldown_seconds = prevCd;
+    toast('❌ 保存失败：' + e.message, 'error');
+    return;
+  }
+  renderDashboard();
+}
+
+async function addAdmin() {
+  const uid = document.getElementById('newAdminInput').value.trim();
+  if (!uid) return;
+  if (!state.admins.includes(uid)) state.admins.push(uid);
+  try {
+    await api('/admins/add', 'POST', {uid});
+    document.getElementById('newAdminInput').value = '';
+    toast(`✅ 已添加管理员 ${uid}`, 'success');
+  } catch(e) {
+    state.admins = state.admins.filter(a => a !== uid);
+    toast('❌ 添加失败：' + e.message, 'error');
+    return;
+  }
+  renderAdmins();
+  renderDashboard();
+}
+
+async function removeAdmin(uid) {
+  state.admins = state.admins.filter(a => a !== uid);
+  try {
+    await api('/admins/delete', 'POST', {uid});
+    toast(`已移除 ${uid}`, 'info');
+  } catch(e) {
+    state.admins.push(uid);
+    toast('❌ 移除失败：' + e.message, 'error');
+    return;
+  }
+  renderAdmins();
+  renderDashboard();
+}
+
+async function addWhitelist() {
+  const gid = document.getElementById('newGroupInput').value.trim();
+  if (!gid) return;
+  if (!state.whitelist_groups.includes(gid)) state.whitelist_groups.push(gid);
+  try {
+    await api('/whitelist/add', 'POST', {gid});
+    document.getElementById('newGroupInput').value = '';
+    toast(`✅ 已添加群 ${gid}`, 'success');
+  } catch(e) {
+    state.whitelist_groups = state.whitelist_groups.filter(g => g !== gid);
+    toast('❌ 添加失败：' + e.message, 'error');
+    return;
+  }
+  renderWhitelist();
+}
+
+async function removeWhitelist(gid) {
+  state.whitelist_groups = state.whitelist_groups.filter(g => g !== gid);
+  try {
+    await api('/whitelist/delete', 'POST', {gid});
+    toast(`已移除群 ${gid}`, 'info');
+  } catch(e) {
+    state.whitelist_groups.push(gid);
+    toast('❌ 移除失败：' + e.message, 'error');
+    return;
+  }
+  renderWhitelist();
+}
+
+async function clearLogs() {
+  if (!confirm('确定清空所有日志？')) return;
+  const prevLogs = state.inject_log;
+  state.inject_log = [];
+  try {
+    await api('/logs/clear', 'POST');
+    toast('🗑️ 日志已清空', 'info');
+  } catch(e) {
+    state.inject_log = prevLogs;
+    toast('❌ 清空失败：' + e.message, 'error');
+    return;
+  }
+  renderLogs('recentLogs', 5);
+  renderLogs('fullLogList', 50);
+  renderDashboard();
+}
+
+// ──────────────────────────────────────────
+//  Theme
+// ──────────────────────────────────────────
+const themeNames = {
+  'cinnamoroll':'玉桂狗 🤎','sakura':'粉樱 🌸','ins-white':'INS白 🤍',
+  'ins-black':'纯黑 🖤','galaxy':'星空紫 💜','matcha':'抹茶绿 🍵',
+  'orange':'奶橙 🧡','sky':'天空蓝 💙'
+};
+
+function setTheme(theme, el) {
+  document.body.setAttribute('data-theme', theme);
+  localStorage.setItem('theater_theme', theme);
+  document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('currentThemeName').textContent = themeNames[theme] || theme;
+}
+
+function loadTheme() {
+  const saved = localStorage.getItem('theater_theme') || 'cinnamoroll';
+  document.body.setAttribute('data-theme', saved);
+  const dot = document.querySelector(`.theme-dot[data-theme="${saved}"]`);
+  if (dot) { dot.classList.add('active'); }
+  document.getElementById('currentThemeName').textContent = themeNames[saved] || saved;
+}
+
+// ──────────────────────────────────────────
+//  Navigation
+// ──────────────────────────────────────────
+function switchPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ──────────────────────────────────────────
+//  Modal
+// ──────────────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ──────────────────────────────────────────
+//  Toast
+// ──────────────────────────────────────────
+function toast(msg, type='info') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ──────────────────────────────────────────
+//  Utils
+// ──────────────────────────────────────────
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ──────────────────────────────────────────
+//  Init
+// ──────────────────────────────────────────
+loadTheme();
+(async()=>{ if(_bridge) await _bridge.ready(); loadAll(); })();
+</script>
+</body>
+</html>
