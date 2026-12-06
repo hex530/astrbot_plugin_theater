@@ -1,0 +1,7 @@
+name: astrbot_plugin_theater
+display_name: 小剧场
+desc: 小剧场提示词注入插件，管理员专用，支持多模板、白名单、轮换模式与 WUI 管理面板。
+version: 1.0.1
+author: 夕小柠
+repo: https://github.com/hex530/astrbot_plugin_theater
+contact: QQ 3678238280 / 插件群 720440381
